@@ -55,6 +55,8 @@
 (define take-while (lambda (pred l)
   (if (pred (car l)) (cons (car l) (take-while pred (cdr l))) '())))
 
+(define sort (lambda (ls cmp)
+
 ; ---
 ; AST manipulation (useful for macros)
 ; ---
