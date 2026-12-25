@@ -1,4 +1,6 @@
 function love.load()
+  love.window.setFullscreen(true, "desktop")
+
   font = love.graphics.getFont()
   pad_motion = 200
 
@@ -6,25 +8,38 @@ function love.load()
   pad_height = 150
   pad_width = 10
 
-  h1 = love.graphics.getHeight() / 2 - pad_height / 2
+  h1 = 0
+  h2 = 0
   h1_x = pad_margin_from_border
   h1_x_bump = h1_x + pad_width
-  
+  h2_x = 0
+  h2_x_bump = 0
+
+  ball_dx = 0
+  ball_dy = 0
+  ball_sz = 8
+  ball_x = 0
+  ball_y = 0
+
+  score_x = 0
+  score_left = 0
+  score_right = 0
+  ball_wait = true
+end
+
+function love.resize(w, h)
+  pad_motion = love.graphics.getHeight() / 2
+  pad_height = love.graphics.getHeight() / 4
+  h1 = love.graphics.getHeight() / 2 - pad_height / 2
   h2 = h1
   h2_x = love.graphics.getWidth() - pad_margin_from_border - pad_width
   h2_x_bump = h2_x
 
   score_x = love.graphics.getWidth() / 2
 
-  ball_wait = true
   ball_x = love.graphics.getWidth() / 2
   ball_y = love.graphics.getHeight() / 2
-  ball_dx = 0
-  ball_dy = 0
-  ball_sz = 8
 
-  score_left = 0
-  score_right = 0
 end
 
 function love.update(dt)
@@ -38,8 +53,8 @@ function love.update(dt)
   end
 
   if ball_wait and love.keyboard.isDown("space") then
-	ball_dx = 100
-	ball_dy = 200
+	ball_dx = love.graphics.getWidth() / 3
+	ball_dy = love.graphics.getHeight() / 2
 	ball_wait = false
   end
 
